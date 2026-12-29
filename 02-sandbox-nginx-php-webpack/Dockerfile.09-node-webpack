@@ -1,8 +1,8 @@
-ARG IMAGE_NAME="node:20.5.1-bookworm"
+ARG IMAGE_NAME="node:24-bookworm"
 FROM ${IMAGE_NAME}
 ARG IMAGE_NAME
 
-# docker pull node:20.5.1-bookworm
+# docker pull node:24-bookworm
 
 EXPOSE 80 443
 
