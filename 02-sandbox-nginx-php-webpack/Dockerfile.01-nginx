@@ -11,12 +11,12 @@ ENV THIS_IMAGE_TAG="01"
 ENV TZ=America/Argentina/Buenos_Aires
 
 
-## include & Entrypoint & .htpasswd
+# Nginx configuration and entrypoint
 COPY resources/01-nginx/include /x-include/
 COPY --chmod=0755 entrypoint.01-nginx.sh /usr/local/bin/entrypoint.sh 
 
 
-RUN apt-get update && apt-get install -y nano mc cron logrotate apache2-utils
+RUN apt-get update && apt-get install -y nano mc cron logrotate openssl
 
 RUN mkdir -m 755 /var/www && \ 
     mv /etc/crontab /etc/crontab.original.bak && \

@@ -7,3 +7,8 @@ vol-02-var-log-php
 
 01-workbench-nginx-php-grunt
 
+# Keep authentication files and TLS material out of Git.
+.htpasswd
+[Cc]loud[Ff]lare/
+*.key
+*.pem

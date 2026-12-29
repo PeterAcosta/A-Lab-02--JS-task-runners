@@ -1,0 +1,6 @@
+**/.htpasswd
+**/[Cc]loud[Ff]lare
+**/*.key
+**/*.pem
+**/.env
+**/node_modules

@@ -5,7 +5,20 @@ DOMAIN_NAME="test.local"
 DOMAIN_DIR="/var/www/test"
 
 
-# Verificar si el archivo "/tmp/00-mariadb-docker-init.log" existe
+# Keep the development key inside this container, never in the image.
+cert_dir=/x-include/Certificado-autofirmado
+key="$cert_dir/$DOMAIN_NAME.key"
+cert="$cert_dir/$DOMAIN_NAME.pem"
+if [[ ! -s "$key" || ! -s "$cert" ]] || ! openssl x509 -in "$cert" -noout -checkend 86400 >/dev/null; then
+    install -d -m 700 "$cert_dir" || exit 1
+    openssl req -x509 -newkey rsa:2048 -noenc -days 365 \
+        -subj "/CN=$DOMAIN_NAME" \
+        -addext "subjectAltName=DNS:$DOMAIN_NAME,DNS:www.$DOMAIN_NAME" \
+        -addext "basicConstraints=critical,CA:FALSE" \
+        -keyout "$key" -out "$cert" || exit 1
+fi
+
+# Initialize the log directory on first startup.
 if [ -f '/tmp/00-nginx-docker-init.log' ]; then
     # Primera vez que corre
 
@@ -42,7 +55,4 @@ echo -e $(date +"2 - %Y-%m-%d  %A  %T - Entrypoint : restarted cron")  >> '/var/
 
 echo -e $(date +"3 - %Y-%m-%d  %A  %T - Entrypoint : starting nginx")  >> '/var/log/nginx/00-nginx-docker-init.log'
 
-nginx -g "daemon off;"
-
-echo -e $(date +"4 - %Y-%m-%d  %A  %T - Entrypoint : nginx has stopped !!!")  >> '/var/log/nginx/00-nginx-docker-init.log'
-
+exec nginx -g "daemon off;"
