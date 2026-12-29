@@ -13,7 +13,6 @@ ENV TZ=America/Argentina/Buenos_Aires
 
 ## include & Entrypoint & .htpasswd
 COPY resources/01-nginx/include /x-include/
-COPY resources/.htpasswd /x-include/.htpasswd
 COPY --chmod=0755 entrypoint.01-nginx.sh /usr/local/bin/entrypoint.sh 
 
 
