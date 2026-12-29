@@ -101,10 +101,20 @@ publica en `www/`, que es el document root utilizado por Nginx y PHP-FPM.
 - GNU Make, opcional: algunos sandboxes incluyen un `Makefile` con atajos.
 - Un navegador web.
 
-Algunos entornos utilizan el dominio local `test.local` y HTTPS con un
-certificado autofirmado. Cuando corresponda, hay que asociar el dominio a
-`127.0.0.1` en `/etc/hosts` y aceptar la advertencia del navegador propia de
-un certificado de desarrollo.
+Al arrancar por primera vez, cada contenedor Nginx genera su propia clave y un
+certificado autofirmado para `test.local` y `www.test.local`. El certificado
+se renueva al arrancar si le queda menos de un día de vigencia. Al recrear
+el contenedor cambia el certificado. El navegador puede mostrar una advertencia
+de confianza. Para probar los dos dominios, añade esta línea a `/etc/hosts`.
+
+```text
+127.0.0.1 test.local www.test.local
+```
+
+Los laboratorios comparten nombres de contenedores e imágenes, red y puertos
+80 y 443. Ejecuta uno por vez en un motor Docker de desarrollo y comprueba
+que esos recursos estén libres antes de compilar. No uses credenciales ni
+certificados de producción en estos directorios.
 
 ## Inicio rápido
 

@@ -10,8 +10,8 @@ Entorno de desarrollo local, reproducible y aislado para proyectos web PHP. Juga
 - **Node.js + Grunt**: entorno de automatización frontend. Minifica CSS y JavaScript, concatena y optimiza archivos PHP, y observa los archivos fuente para regenerar los artefactos durante el desarrollo,aprovechando la capacidad de **Grunt** como automatizador de tareas **(task runner)**. 
 
 El sitio se publica con el dominio local `test.local`. La configuración de
-Nginx redirige HTTP a HTTPS y utiliza un certificado autofirmado incluido en
-`resources/01-nginx/include/Certificado-autofirmado/`.
+Nginx redirige HTTP a HTTPS y genera la clave y el certificado autofirmado
+dentro del contenedor en el primer arranque.
 
 ## Arquitectura
 
@@ -125,7 +125,7 @@ La tarea `grunt build` genera los archivos una vez. La tarea predeterminada
 ├── Gruntfile.js                # Pipeline de minificación y concatenación
 ├── sources/                    # Código fuente editable
 ├── www/                        # Document root y archivos generados
-├── resources/                  # Configuración, certificados y plantillas
+├── resources/                  # Configuración y plantillas
 ├── vol-01-var-log-nginx/       # Logs del servidor Nginx 
 ├── vol-02-var-log-php/         # Logs del runtime de PHP 
 ├── vol-x-01-nginx-conf.d/      # Configuración del virtual host de Nginx
@@ -158,7 +158,7 @@ producción:
 
 - Sustituir el certificado autofirmado por certificados gestionados
   correctamente.
-- Revisar los secretos y archivos `.htpasswd` antes de publicarlos.
+- Mantener las credenciales fuera del repositorio y de la imagen.
 - Ajustar los niveles de log y la configuración de PHP/Nginx.
 - No exponer directamente los puertos ni la red de desarrollo sin una capa de
   seguridad adicional.

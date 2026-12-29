@@ -30,7 +30,7 @@ separada en tres contenedores Docker: **servidor web** , **runtime de backend** 
              │ archivos procesados en www/
 ┌────────────┴─────────────┐
 │ 09-node-webpack          │  (contenedor Debian)
-│ Node.js 20.5.1 + Webpack │
+│ Node.js 24 + Webpack     │
 │ sources/ → www/          │
 └──────────────────────────┘
 ```
@@ -39,7 +39,7 @@ separada en tres contenedores Docker: **servidor web** , **runtime de backend** 
   termina TLS y reenvía las peticiones PHP a **PHP-FPM** mediante **FastCGI**.
 - **`02-php`** usa `php:8.2.9-fpm-bookworm`, ejecuta el backend PHP y habilita
   **OPcache**.
-- **`09-node-webpack`** usa `node:20.5.1-bookworm`. Instala Webpack y sus
+- **`09-node-webpack`** usa `node:24-bookworm`. Instala Webpack y sus
   plugins, procesa los archivos fuente y mantiene un **watcher** activo.
 
 Los servicios comparten la red Docker `00-net-devel-01`, configurada con la
@@ -95,7 +95,7 @@ archivos de `www/` son artefactos generados; deben editarse los originales en
   127.0.0.1 test.local www.test.local
   ```
 
-El proyecto incluye un certificado autofirmado para `test.local`, por lo que el
+Al arrancar, Nginx genera un certificado autofirmado para `test.local`, por lo que el
 navegador mostrará una advertencia de confianza al acceder por HTTPS.
 
 ## Puesta en marcha
@@ -160,7 +160,7 @@ docker compose logs --tail=50 devel-node-webpack
 ├── sources/                         # Código fuente editable
 ├── www/                             # Document root y artefactos generados
 ├── vol-x-01-nginx-conf.d/           # Virtual host de Nginx
-├── resources/                       # Certificados y configuraciones
+├── resources/                       # Configuración de los servicios
 ├── vol-01-var-log-nginx/            # Logs de Nginx
 ├── vol-02-var-log-php/              # Logs de PHP
 ├── Makefile                         # Atajos para Docker Compose

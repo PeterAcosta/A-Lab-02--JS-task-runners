@@ -85,10 +85,10 @@ se conservan para facilitar la depuración.
 - Una entrada local en `/etc/hosts`:
 
   ```text
-  127.0.0.1 test.local
+  127.0.0.1 test.local www.test.local
   ```
 
-El proyecto incluye certificados autofirmados para `test.local`. El navegador
+Al arrancar, Nginx genera un certificado autofirmado para `test.local`. El navegador
 mostrará una advertencia de confianza al acceder por HTTPS; esto es esperado
 en un entorno local.
 
@@ -153,7 +153,7 @@ docker compose down
 ├── sources/                      # Código fuente editable
 ├── www/                          # Document root y artefactos generados
 ├── vol-x-01-nginx-conf.d/        # Configuración de hosts virtuales Nginx
-├── resources/                    # Configuración adicional y certificados
+├── resources/                    # Configuración adicional
 ├── entrypoint.*.sh               # Inicialización de cada contenedor
 └── Makefile                      # Atajos de operación
 ```
@@ -180,7 +180,7 @@ producción:
 
 - Sustituir el certificado autofirmado por certificados gestionados
   correctamente.
-- Revisar los secretos y archivos `.htpasswd` antes de publicarlos.
+- Mantener las credenciales fuera del repositorio y de la imagen.
 - Ajustar los niveles de log y la configuración de PHP/Nginx.
 - No exponer directamente los puertos ni la red de desarrollo sin una capa de
   seguridad adicional.
